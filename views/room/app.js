@@ -148,13 +148,21 @@ function renderScene(state) {
 
 function pickPose(slot, state) {
   const kind = slot.kind;
+  const activity = slot.activity || "";
   if (kind === "sleep" || kind === "nap") return "sleep";
   if (kind === "sleepy") return "phone";
   if (kind === "wake") return "sit-bed";
   if (kind === "morning") return "stand-mirror";
   if (kind === "work") return "sit-desk";
   if (kind === "meal") return "sit-table";
-  if (/散步|出去|外面|买/.test(slot.activity)) return "stand-window";
+  if (kind === "free") {
+    // 文案可能同时写“打游戏”和“出去散步”，按谁先出现选姿势
+    const indoors = activity.search(/游戏|看番|打|玩/);
+    const outdoors = activity.search(/散步|出去|外面|买/);
+    if (indoors >= 0 && (outdoors < 0 || indoors < outdoors)) return "sit-floor";
+    if (outdoors >= 0) return "stand-window";
+    return "sit-floor";
+  }
   if (state.energy < 20) return "sit-bed";
   return "sit-floor";
 }
