@@ -18,6 +18,7 @@ from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, MessageChain, filter
 from astrbot.api.provider import LLMResponse, ProviderRequest
 from astrbot.api.star import Context, Star, StarTools
+from astrbot.api.web import error_response, json_response, request
 
 from .core import cover as cover_mod
 from .core import emotion as emotion_mod
@@ -59,6 +60,14 @@ class LifeForm(Star):
         self._ready = False
         self._background: asyncio.Task | None = None
         self._state_lock = asyncio.Lock()
+
+        # WebUI 插件页面（views/room）的后端接口
+        self.context.register_web_api(
+            f"/{PLUGIN_NAME}/sessions", self.web_sessions, ["GET"], "生活体：会话列表"
+        )
+        self.context.register_web_api(
+            f"/{PLUGIN_NAME}/room", self.web_room, ["GET"], "生活体：房间状态"
+        )
 
     # ------------------------------------------------------------------ 生命周期
     async def initialize(self) -> None:
@@ -468,6 +477,83 @@ class LifeForm(Star):
         text = (event.message_str or "").strip()
         parts = text.split(maxsplit=1)
         return parts[1].strip() if len(parts) > 1 else ""
+
+    # ------------------------------------------------------------------ WebUI
+    async def web_sessions(self):
+        if not self._ready:
+            return error_response("插件尚未就绪", status_code=503)
+        try:
+            sessions = await self.store.session_list()
+            return json_response({"sessions": sessions})
+        except Exception as exc:
+            logger.warning(f"[lifeform] sessions 接口异常：{exc}")
+            return error_response("读取会话列表失败", status_code=500)
+
+    async def web_room(self):
+        if not self._ready:
+            return error_response("插件尚未就绪", status_code=503)
+        umo = request.query.get("umo") or ""
+        try:
+            return json_response(await self._room_payload(umo))
+        except Exception as exc:
+            logger.warning(f"[lifeform] room 接口异常：{exc}")
+            return error_response("读取房间状态失败", status_code=500)
+
+    async def _room_payload(self, umo: str) -> dict:
+        """聚合生活/情绪/记忆状态，给「她的房间」页面渲染。"""
+        if not umo:
+            sessions = await self.store.session_list()
+            umo = sessions[0]["umo"] if sessions else ""
+
+        moment = self.life.now()
+        slot = self.life.current_slot(moment)
+        life_state = await self._life_state(umo) if umo else life_mod.LifeState()
+        emotion = await self._emotion(umo) if umo else emotion_mod.EmotionState(
+            *self.settings.emotion_baseline
+        )
+        facts = await self.store.all_facts(umo, 10) if umo else []
+        counts = await self.store.counts(umo) if umo else {
+            "messages": 0, "facts": 0, "summaries": 0,
+        }
+
+        return {
+            "umo": umo,
+            "name": self.settings.name,
+            "timezone": self.settings.timezone,
+            "now": moment.strftime("%H:%M"),
+            "weekday": "一二三四五六日"[moment.weekday()],
+            "hour": moment.hour,
+            "minute": moment.minute,
+            "asleep": self.life.is_asleep(moment),
+            "slot": {
+                "kind": str(slot.get("kind", "free")),
+                "activity": str(slot.get("activity", "")),
+                "from": int(slot.get("from", 0)),
+                "to": int(slot.get("to", 24)),
+            },
+            "schedule": self.life.schedule_slots,
+            "emotion": {
+                "pleasure": round(emotion.pleasure, 3),
+                "arousal": round(emotion.arousal, 3),
+                "dominance": round(emotion.dominance, 3),
+                "label": emotion.label,
+            },
+            "energy": round(life_state.energy, 1),
+            "facts": [
+                {"content": str(f["content"]), "weight": round(float(f["weight"]), 1)}
+                for f in facts
+            ],
+            "counts": counts,
+            "stickers": self.stickers.categories(),
+            "features": {
+                "memory": self.settings.memory_enabled,
+                "emotion": self.settings.emotion_enabled,
+                "life": self.settings.life_enabled,
+                "voice": self.settings.voice_enabled,
+                "cover": self.settings.cover_enabled,
+                "proactive": self.settings.proactive_enabled,
+            },
+        }
 
     # ------------------------------------------------------------------ 主动消息
     async def _proactive_loop(self) -> None:

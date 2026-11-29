@@ -129,6 +129,19 @@ class LifeManager:
         # 跨零点作息，例如 22 点睡、6 点起
         return sleep <= hour < wake
 
+    @property
+    def schedule_slots(self) -> list[dict]:
+        """当前生效的作息表（WebUI 时间轴用）。"""
+        return [
+            {
+                "from": int(slot["from"]),
+                "to": int(slot["to"]),
+                "activity": str(slot["activity"]),
+                "kind": str(slot["kind"]),
+            }
+            for slot in self._schedule
+        ]
+
     def current_slot(self, moment: datetime | None = None) -> dict:
         moment = moment or self.now()
         hour = moment.hour

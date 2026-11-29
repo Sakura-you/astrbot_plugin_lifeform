@@ -20,6 +20,12 @@
 | 翻唱 | 对接外部翻唱服务，点歌后回一段音频 | `/翻唱` `/点歌` |
 | 表情包 | 本地图库，按情绪或关键词匹配 | `/表情` |
 
+## 她的房间（WebUI 视图）
+
+装好插件后，WebUI 插件详情页会出现「她的房间」视图：一个 SVG 房间模型，她按作息表出现在**床、书桌、餐桌、镜子、窗边或地毯**上——睡觉时被被子盖住只露个头，赶稿时坐在书桌前，吃饭时坐在餐桌旁，自由时间窝在地毯上打游戏。窗外天色和挂钟跟随时区时间实时变化，头顶气泡写着她正在做的事。右侧面板同步展示 PAD 心情条、体力、今日作息时间轴、长期记忆和表情包库存，每 10 秒自动刷新。
+
+对应后端接口：`GET /api/plug/astrbot_plugin_lifeform/room`（房间状态）、`GET /api/plug/astrbot_plugin_lifeform/sessions`（会话列表）。
+
 ## 安装
 
 把整个 `astrbot_plugin_lifeform` 目录放进 AstrBot 的 `data/plugins/`，然后在 WebUI 的插件页点「重载插件」。依赖 `aiosqlite`、`aiohttp` 会按 `requirements.txt` 自动安装。
@@ -136,19 +142,21 @@ python -m venv .venv
 # .venv/bin/pip install -r requirements.txt          # Linux / macOS
 ```
 
-把插件挂进 `data/plugins/`。**推荐用目录联接**，这样插件源码保持独立仓库、可以单独 `git push`：
+插件本体放在 `AstrBot/data/plugins/astrbot_plugin_lifeform`（必须是**真实目录**，WebUI 的视图发现会用 `Path.resolve()` 校验插件目录没有越出 `data/plugins/`，符号链接/目录联接会被穿透导致「插件 View 不存在」）。想在别处维护独立仓库时，把联接建在**外围路径**、指向 `data/plugins/` 里的真实目录：
 
 ```powershell
-# Windows（不需要管理员权限）
+# Windows（不需要管理员权限）：真实目录在 data/plugins，外围开发路径是联接
 New-Item -ItemType Junction `
-  -Path "AstrBot\data\plugins\astrbot_plugin_lifeform" `
-  -Target "path\to\astrbot_plugin_lifeform"
+  -Path "G:\bot\astrbot_plugin_lifeform" `
+  -Target "G:\bot\AstrBot\data\plugins\astrbot_plugin_lifeform"
 ```
 
 ```bash
 # Linux / macOS
-ln -s /path/to/astrbot_plugin_lifeform AstrBot/data/plugins/astrbot_plugin_lifeform
+ln -s /path/to/AstrBot/data/plugins/astrbot_plugin_lifeform ~/dev/astrbot_plugin_lifeform
 ```
+
+之后在联接路径里照常 `git push`、编辑代码，AstrBot 读到的是真实目录。
 
 启动，然后打开 `http://127.0.0.1:6185`：
 

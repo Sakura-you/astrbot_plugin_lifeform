@@ -219,6 +219,41 @@ class Store:
         await cur.close()
         return [str(row["umo"]) for row in rows]
 
+    async def session_list(self, within_hours: int = 168) -> list[dict[str, Any]]:
+        """最近活跃的会话及基本信息，供 WebUI 选择。"""
+        cutoff = time.time() - within_hours * 3600
+        cur = await self.db.execute(
+            "SELECT umo, turns, last_active FROM counters "
+            "WHERE last_active > ? ORDER BY last_active DESC LIMIT 50",
+            (cutoff,),
+        )
+        rows = await cur.fetchall()
+        await cur.close()
+        return [
+            {
+                "umo": str(row["umo"]),
+                "turns": int(row["turns"]),
+                "last_active": float(row["last_active"]),
+            }
+            for row in rows
+        ]
+
+    async def counts(self, umo: str) -> dict[str, int]:
+        """各类数据的条数统计，用于房间页面概览。"""
+        result: dict[str, int] = {}
+        for key, table in (
+            ("messages", "messages"),
+            ("facts", "facts"),
+            ("summaries", "summaries"),
+        ):
+            cur = await self.db.execute(
+                f"SELECT COUNT(*) AS n FROM {table} WHERE umo = ?", (umo,)  # noqa: S608
+            )
+            row = await cur.fetchone()
+            await cur.close()
+            result[key] = int(row["n"]) if row else 0
+        return result
+
     # ------------------------------------------------------------------ KV
     async def kv_get(self, key: str, default: Any = None) -> Any:
         cur = await self.db.execute("SELECT value FROM kv WHERE key = ?", (key,))
