@@ -1,0 +1,19 @@
+name: astrbot_plugin_lifeform
+display_name: 生命体
+desc: 给机器人一副会生活的人格：长期记忆、情绪起伏、作息生活、语音回复、翻唱与表情包。
+short_desc: 有人格、有记忆、有情绪、会生活的机器人
+author: Sakura-you
+version: 0.1.0
+repo: https://github.com/Sakura-you/astrbot_plugin_lifeform
+astrbot_version: ">=4.16,<5"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - telegram
+  - lark
+  - discord
+  - slack
+  - kook
+  - satori
+  - wecom
+  - dingtalk
