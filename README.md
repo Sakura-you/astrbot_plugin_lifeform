@@ -126,7 +126,47 @@ Authorization: Bearer {api_key}   # 配了才带
 
 插件是运行时注入的，改完代码在 WebUI 插件页点「重载插件」即可，不用重启 AstrBot。加载失败会出现在「加载失败插件」列表，点重载能看到完整 traceback。
 
-本地开发建议把插件目录单独放一个 git 仓库，再用目录联接挂进 `AstrBot/data/plugins/`，这样源码可以独立版本控制。
+### 本地跑一份 AstrBot
+
+```bash
+git clone https://github.com/AstrBotDevs/AstrBot
+cd AstrBot
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt        # Windows
+# .venv/bin/pip install -r requirements.txt          # Linux / macOS
+```
+
+把插件挂进 `data/plugins/`。**推荐用目录联接**，这样插件源码保持独立仓库、可以单独 `git push`：
+
+```powershell
+# Windows（不需要管理员权限）
+New-Item -ItemType Junction `
+  -Path "AstrBot\data\plugins\astrbot_plugin_lifeform" `
+  -Target "path\to\astrbot_plugin_lifeform"
+```
+
+```bash
+# Linux / macOS
+ln -s /path/to/astrbot_plugin_lifeform AstrBot/data/plugins/astrbot_plugin_lifeform
+```
+
+启动，然后打开 `http://127.0.0.1:6185`：
+
+```bash
+python main.py
+```
+
+如果 6185 被占用（比如你有一条 SSH 隧道转发到线上实例），改 `data/cmd_config.json` 里的 `dashboard.port` 再启动；首次启动的初始密码会打印在控制台，忘了可以 `python main.py --reset-password`。
+
+### 单元测试
+
+不依赖 AstrBot 本体，纯逻辑可以直接跑：
+
+```bash
+python tests/test_logic.py
+```
+
+覆盖情绪衰减与词典、记忆相关度打分、作息表选段、表情库匹配、SQLite 读写。
 
 ## Roadmap
 
