@@ -95,10 +95,23 @@ select {
   background: var(--astrbot-color-surface, #fff);
 }
 
-.scene-wrap svg {
+#scene-container {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 320px;
+  position: relative;
+  cursor: grab;
+}
+
+#scene-container:active {
+  cursor: grabbing;
+}
+
+#scene3d {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  touch-action: none;
 }
 
 .scene-caption {
@@ -293,62 +306,6 @@ select {
   color: var(--astrbot-color-on-primary, #fff);
   background: var(--astrbot-color-secondary, #8fa9d8);
   border-color: transparent;
-}
-
-/* ---------- SVG 动画 ---------- */
-.zzz {
-  animation: zfloat 2.6s ease-in-out infinite;
-}
-
-.zzz.z2 {
-  animation-delay: 0.9s;
-}
-
-.zzz.z3 {
-  animation-delay: 1.7s;
-}
-
-@keyframes zfloat {
-  0% {
-    opacity: 0;
-    transform: translate(0, 4px);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(6px, -14px);
-  }
-}
-
-.phone-glow {
-  animation: pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.breathe {
-  animation: breathe 3.5s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2.5px);
-  }
 }
 
 /* ---------- 提示 ---------- */

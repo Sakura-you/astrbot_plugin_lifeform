@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>她的房间</title>
     <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three.module.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <header class="topbar">
@@ -21,162 +28,9 @@
     <main class="layout">
       <section class="room-panel">
         <div class="scene-wrap">
-          <svg id="scene" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8ec9f0" />
-                <stop offset="100%" stop-color="#dff1fb" />
-              </linearGradient>
-              <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f7b98f" />
-                <stop offset="100%" stop-color="#fbe6cd" />
-              </linearGradient>
-              <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e88f6a" />
-                <stop offset="100%" stop-color="#f7d9b0" />
-              </linearGradient>
-              <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1b2244" />
-                <stop offset="100%" stop-color="#3b4a7a" />
-              </linearGradient>
-              <radialGradient id="lamp-glow" cx="50%" cy="40%" r="50%">
-                <stop offset="0%" stop-color="#ffe9b0" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#ffe9b0" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d8b08c" />
-                <stop offset="100%" stop-color="#c69a74" />
-              </linearGradient>
-            </defs>
-
-            <!-- 房间结构 -->
-            <rect id="wall" x="0" y="0" width="960" height="400" fill="#efe3d5" />
-            <rect x="0" y="394" width="960" height="10" fill="#b78f6e" />
-            <rect x="0" y="400" width="960" height="140" fill="url(#floor-grad)" />
-            <g stroke="#b78f6e" stroke-width="2" opacity="0.35">
-              <line x1="0" y1="445" x2="960" y2="445" />
-              <line x1="0" y1="492" x2="960" y2="492" />
-              <line x1="160" y1="400" x2="120" y2="540" />
-              <line x1="420" y1="400" x2="400" y2="540" />
-              <line x1="700" y1="400" x2="690" y2="540" />
-            </g>
-
-            <!-- 窗户 -->
-            <g id="window">
-              <rect x="66" y="86" width="128" height="148" fill="#b98d68" rx="4" />
-              <rect id="sky" x="76" y="96" width="108" height="128" fill="url(#sky-day)" />
-              <g id="stars" opacity="0">
-                <circle cx="92" cy="110" r="1.6" fill="#fff" />
-                <circle cx="130" cy="104" r="1.2" fill="#fff" />
-                <circle cx="160" cy="118" r="1.8" fill="#fff" />
-                <circle cx="110" cy="130" r="1.1" fill="#fff" />
-                <circle cx="150" cy="140" r="1.4" fill="#fff" />
-                <circle cx="96" cy="152" r="1.2" fill="#fff" />
-              </g>
-              <circle id="sun" cx="120" cy="150" r="14" fill="#ffd76e" opacity="1" />
-              <g id="moon" opacity="0">
-                <path d="M 148 118 a 12 12 0 1 0 12 18 a 14 14 0 1 1 -12 -18 z" fill="#f4f0d8" />
-              </g>
-              <line x1="130" y1="96" x2="130" y2="224" stroke="#b98d68" stroke-width="5" />
-              <line x1="76" y1="160" x2="184" y2="160" stroke="#b98d68" stroke-width="5" />
-              <rect x="58" y="230" width="144" height="10" fill="#a67b58" rx="3" />
-            </g>
-
-            <!-- 挂钟 -->
-            <g id="clock">
-              <circle cx="452" cy="108" r="24" fill="#fff8ee" stroke="#8a6f57" stroke-width="4" />
-              <line id="clock-hour" x1="452" y1="108" x2="452" y2="94" stroke="#5b4a3c" stroke-width="3" stroke-linecap="round" />
-              <line id="clock-minute" x1="452" y1="108" x2="452" y2="88" stroke="#5b4a3c" stroke-width="2" stroke-linecap="round" />
-              <circle cx="452" cy="108" r="2.4" fill="#5b4a3c" />
-            </g>
-
-            <!-- 墙上书架 -->
-            <g>
-              <rect x="580" y="150" width="150" height="8" fill="#a67b58" rx="3" />
-              <rect x="596" y="118" width="10" height="32" fill="#e2857f" rx="2" />
-              <rect x="610" y="124" width="9" height="26" fill="#8fa9d8" rx="2" />
-              <rect x="623" y="114" width="11" height="36" fill="#e8c170" rx="2" />
-              <rect x="640" y="126" width="8" height="24" fill="#9ec9a4" rx="2" />
-              <path d="M 700 148 q 8 -18 16 0 z" fill="#c9a06d" />
-            </g>
-
-            <!-- 镜子（晨间站点） -->
-            <g id="mirror">
-              <ellipse cx="836" cy="212" rx="30" ry="44" fill="#cfe4ea" stroke="#a67b58" stroke-width="6" />
-              <path d="M 822 190 q -8 24 6 44" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.6" />
-              <rect x="826" y="258" width="20" height="8" fill="#a67b58" rx="3" />
-            </g>
-
-            <!-- 吊灯 -->
-            <g id="lamp">
-              <line x1="300" y1="0" x2="300" y2="34" stroke="#8a6f57" stroke-width="4" />
-              <path d="M 272 34 L 328 34 L 314 64 L 286 64 Z" fill="#e8a15c" stroke="#c98544" stroke-width="2" />
-              <circle cx="300" cy="66" r="7" fill="#fff1c4" />
-              <circle id="lamp-glow-circle" cx="300" cy="120" r="120" fill="url(#lamp-glow)" opacity="0" />
-            </g>
-
-            <!-- 床 -->
-            <g id="bed">
-              <rect x="56" y="286" width="16" height="114" fill="#a67b58" rx="4" />
-              <rect x="64" y="330" width="222" height="46" fill="#f2e6d8" rx="8" />
-              <rect x="60" y="346" width="216" height="36" fill="#e9d9c6" rx="8" />
-              <ellipse cx="112" cy="336" rx="34" ry="12" fill="#ffffff" />
-              <rect id="blanket" x="140" y="318" width="150" height="42" rx="10" fill="#f2a5b5" />
-              <path d="M 140 318 q 40 -8 150 0 l 0 8 q -110 -6 -150 0 z" fill="#e893a6" />
-            </g>
-
-            <!-- 书桌（工作站点） -->
-            <g id="desk">
-              <rect x="360" y="300" width="200" height="12" fill="#b98d68" rx="4" />
-              <rect x="372" y="312" width="12" height="66" fill="#a67b58" />
-              <rect x="536" y="312" width="12" height="66" fill="#a67b58" />
-              <rect x="400" y="268" width="58" height="32" rx="4" fill="#5b6b8f" />
-              <rect x="406" y="274" width="46" height="20" rx="2" fill="#dff1fb" />
-              <rect x="438" y="300" width="10" height="4" fill="#4a5570" />
-              <rect x="480" y="284" width="18" height="16" fill="#e8c170" rx="2" />
-              <rect x="506" y="276" width="10" height="24" fill="#9ec9a4" rx="2" />
-              <rect x="516" y="270" width="10" height="30" fill="#e2857f" rx="2" />
-              <!-- 椅子 -->
-              <rect x="460" y="352" width="44" height="8" rx="4" fill="#8a6f57" />
-              <rect x="466" y="360" width="8" height="34" fill="#8a6f57" />
-              <rect x="486" y="360" width="8" height="34" fill="#8a6f57" />
-            </g>
-
-            <!-- 餐桌（吃饭站点） -->
-            <g id="table">
-              <rect x="620" y="316" width="190" height="10" fill="#b98d68" rx="4" />
-              <rect x="632" y="326" width="10" height="60" fill="#a67b58" />
-              <rect x="788" y="326" width="10" height="60" fill="#a67b58" />
-              <ellipse cx="672" cy="310" rx="22" ry="7" fill="#ffffff" />
-              <path d="M 654 306 q 18 -14 36 0 q -18 8 -36 0 z" fill="#f0b95c" />
-              <rect x="726" y="294" width="10" height="22" rx="2" fill="#8fa9d8" />
-              <rect x="724" y="290" width="14" height="6" rx="2" fill="#8fa9d8" />
-              <!-- 小凳 -->
-              <rect x="648" y="352" width="40" height="8" rx="4" fill="#8a6f57" />
-              <rect x="652" y="360" width="7" height="30" fill="#8a6f57" />
-              <rect x="676" y="360" width="7" height="30" fill="#8a6f57" />
-            </g>
-
-            <!-- 地毯 + 游戏机（自由活动站点） -->
-            <g id="rug">
-              <ellipse cx="460" cy="472" rx="140" ry="46" fill="#d8e6d9" />
-              <ellipse cx="460" cy="472" rx="108" ry="33" fill="none" stroke="#b7d0ba" stroke-width="4" />
-            </g>
-
-            <!-- 盆栽 -->
-            <g id="plant">
-              <path d="M 916 384 q -22 -40 8 -66 q 26 26 6 66 z" fill="#7fa886" />
-              <path d="M 918 382 q 6 -34 -6 -52" stroke="#5f8268" stroke-width="3" fill="none" />
-              <path d="M 908 386 h 28 l -6 34 h -16 z" fill="#c98544" />
-            </g>
-
-            <!-- 人物（JS 按作息注入） -->
-            <g id="character"></g>
-
-            <!-- 气泡 / 夜色 / 前景 -->
-            <g id="bubble-layer"></g>
-            <rect id="night-overlay" x="0" y="0" width="960" height="540" fill="#141a38" opacity="0" pointer-events="none" />
-          </svg>
+          <div id="scene-container">
+            <canvas id="scene3d"></canvas>
+          </div>
           <div id="activity-bubble" class="activity-bubble" hidden><span></span></div>
         </div>
         <p class="scene-caption" id="scene-caption"></p>
