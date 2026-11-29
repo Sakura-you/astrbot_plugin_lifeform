@@ -87,6 +87,37 @@ select {
   min-width: 0;
 }
 
+/* ---------- 房间切换 ---------- */
+.room-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.room-tabs button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--astrbot-color-border, #ddd);
+  background: var(--astrbot-color-surface, #fff);
+  color: var(--astrbot-color-text-secondary, #777);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.room-tabs button:hover {
+  border-color: var(--astrbot-color-primary, #e893a6);
+  color: var(--astrbot-color-primary, #e893a6);
+}
+
+.room-tabs button.on {
+  background: var(--astrbot-color-primary, #e893a6);
+  border-color: transparent;
+  color: var(--astrbot-color-on-primary, #fff);
+}
+
+/* ---------- 3D 场景 ---------- */
 .scene-wrap {
   position: relative;
   border-radius: 16px;

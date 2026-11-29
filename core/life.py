@@ -15,16 +15,17 @@ from zoneinfo import ZoneInfo
 from .settings import Settings
 
 DEFAULT_SCHEDULE: list[dict] = [
-    {"from": 0, "to": 7, "activity": "正在睡觉，梦到一些乱七八糟的东西", "kind": "sleep"},
-    {"from": 7, "to": 8, "activity": "刚醒，赖在床上不想动", "kind": "wake"},
-    {"from": 8, "to": 9, "activity": "洗漱、随便吃点早餐", "kind": "morning"},
-    {"from": 9, "to": 12, "activity": "在图书馆看书，偶尔走神", "kind": "work"},
-    {"from": 12, "to": 13, "activity": "在食堂吃饭，纠结要不要加个鸡腿", "kind": "meal"},
-    {"from": 13, "to": 14, "activity": "午睡，睡得很沉", "kind": "nap"},
-    {"from": 14, "to": 18, "activity": "在上课/做兼职，脑子有点转不动", "kind": "work"},
-    {"from": 18, "to": 19, "activity": "吃晚饭，顺便刷手机", "kind": "meal"},
-    {"from": 19, "to": 22, "activity": "窝在房间里打游戏、看番，或者出去散步", "kind": "free"},
-    {"from": 22, "to": 23, "activity": "洗完澡，头发还没干，在刷手机", "kind": "free"},
+    {"from": 0, "to": 7, "activity": "睡得很沉，被子踢到一边", "kind": "sleep"},
+    {"from": 7, "to": 8, "activity": "醒了但还赖在床上，刷手机", "kind": "wake"},
+    {"from": 8, "to": 9, "activity": "在卫生间洗漱，头发乱糟糟的", "kind": "wash"},
+    {"from": 9, "to": 10, "activity": "在厨房煎蛋做早餐，油烟有点大", "kind": "cook"},
+    {"from": 10, "to": 12, "activity": "坐在书桌前写东西，偶尔发呆", "kind": "work"},
+    {"from": 12, "to": 13, "activity": "在餐桌吃午饭，纠结要不要再来一碗", "kind": "meal"},
+    {"from": 13, "to": 14, "activity": "趴在床上睡午觉，睡得很沉", "kind": "nap"},
+    {"from": 14, "to": 18, "activity": "继续在书桌前赶东西，脑子有点转不动", "kind": "work"},
+    {"from": 18, "to": 19, "activity": "在厨房做晚饭，尝了一口觉得还行", "kind": "cook"},
+    {"from": 19, "to": 22, "activity": "窝在沙发上看番，或者在地上打游戏", "kind": "free"},
+    {"from": 22, "to": 23, "activity": "在浴缸里泡澡，头发还没干", "kind": "wash"},
     {"from": 23, "to": 24, "activity": "准备睡了，但还舍不得放下手机", "kind": "sleepy"},
 ]
 

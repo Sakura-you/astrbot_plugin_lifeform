@@ -27,6 +27,29 @@ async function main() {
     document.getElementById("activity-bubble")
   );
 
+  // 家具模型加载进度
+  const caption = document.getElementById("scene-caption");
+  scene.onProgress((done, all) => {
+    caption.textContent =
+      done < all ? `正在把家具搬进房间… ${done}/${all}` : "";
+  });
+
+  // 房间镜头切换
+  const tabs = document.getElementById("room-tabs");
+  if (tabs) {
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-room]");
+      if (!btn) return;
+      scene.focusRoom(btn.dataset.room);
+      tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+    });
+    const initView = new URLSearchParams(location.search).get("view");
+    if (initView && tabs.querySelector(`button[data-room="${initView}"]`)) {
+      scene.focusRoom(initView);
+      tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.room === initView));
+    }
+  }
+
   const sel = document.getElementById("session");
   sel.addEventListener("change", () => {
     selectedUmo = sel.value;
@@ -107,11 +130,12 @@ function renderHeader(state) {
 }
 
 function renderScene(state) {
-  if (scene) scene.update(state);
+  let room = "";
+  if (scene) room = (scene.update(state) || {}).room || "";
   document.getElementById("activity-bubble").querySelector("span").textContent =
     state.slot.activity;
   document.getElementById("scene-caption").textContent =
-    `${state.name}${state.asleep ? "已经睡着了" : "正在："}${state.slot.activity} · 体力 ${Math.round(state.energy)}% · 拖动旋转视角`;
+    `${state.name}${state.asleep ? "已经睡着了" : "正在"}${room ? `（${room}）` : ""}${state.asleep ? "" : state.slot.activity} · 体力 ${Math.round(state.energy)}% · 拖动旋转视角`;
 }
 
 function renderMood(state) {
@@ -145,6 +169,8 @@ function renderSchedule(state) {
   const KIND_COLORS = {
     sleep: "#5b6bb0",
     wake: "#d8a05c",
+    wash: "#7fc0d8",
+    cook: "#e0975c",
     morning: "#e8c170",
     work: "#7fa3c9",
     meal: "#e2857f",
@@ -187,6 +213,8 @@ function shortLabel(slot) {
   const map = {
     sleep: "睡觉",
     wake: "赖床",
+    wash: /澡|浴/.test(slot.activity) ? "泡澡" : "洗漱",
+    cook: "做饭",
     morning: "洗漱",
     work: "忙",
     meal: "吃饭",

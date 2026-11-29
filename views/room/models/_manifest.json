@@ -1,0 +1,380 @@
+[
+  {
+    "name": "Bathroom Sink",
+    "file": "bathroom_sink.glb",
+    "bytes": 12708,
+    "src": "https://static.poly.pizza/fe1011fc-a48c-4fab-8c96-a97a819a68cf.glb"
+  },
+  {
+    "name": "Bathroom Toilet Paper",
+    "file": "bathroom_toilet_paper.glb",
+    "bytes": 13428,
+    "src": "https://static.poly.pizza/1a9ccc8f-c1b8-4974-adaa-1685f28c155d.glb"
+  },
+  {
+    "name": "Bathtub",
+    "file": "bathtub.glb",
+    "bytes": 10900,
+    "src": "https://static.poly.pizza/916247c4-bc9f-4dcc-917e-a19f8cab760e.glb"
+  },
+  {
+    "name": "Bed King",
+    "file": "bed_king.glb",
+    "bytes": 25676,
+    "src": "https://static.poly.pizza/11aecce8-a04f-4e56-8076-9ed2033ce5c8.glb"
+  },
+  {
+    "name": "Bed Single",
+    "file": "bed_single.glb",
+    "bytes": 23080,
+    "src": "https://static.poly.pizza/eac4fc76-244d-44ff-8848-ef0348379bf6.glb"
+  },
+  {
+    "name": "Bunk Bed",
+    "file": "bunk_bed.glb",
+    "bytes": 31692,
+    "src": "https://static.poly.pizza/08f2696d-8162-4539-9b10-00f7dfff23b9.glb"
+  },
+  {
+    "name": "Cactus",
+    "file": "cactus.glb",
+    "bytes": 23044,
+    "src": "https://static.poly.pizza/0642461e-5b49-4f04-b4e7-47b6bbb0153a.glb"
+  },
+  {
+    "name": "Ceiling Light",
+    "file": "ceiling_light.glb",
+    "bytes": 8840,
+    "src": "https://static.poly.pizza/7f5240a6-e02a-4084-b899-8b84784cd76d.glb"
+  },
+  {
+    "name": "Chair",
+    "file": "chair.glb",
+    "bytes": 13644,
+    "src": "https://static.poly.pizza/53400352-b2d5-4660-a1ee-e628c83db732.glb"
+  },
+  {
+    "name": "Couch Large",
+    "file": "couch_large.glb",
+    "bytes": 30800,
+    "src": "https://static.poly.pizza/7ac6188b-72be-4c82-81c8-85deab020a1c.glb"
+  },
+  {
+    "name": "Couch Medium",
+    "file": "couch_medium.glb",
+    "bytes": 22940,
+    "src": "https://static.poly.pizza/92a2404e-10d5-4c6a-a188-18b556474f8f.glb"
+  },
+  {
+    "name": "Couch Small",
+    "file": "couch_small.glb",
+    "bytes": 19048,
+    "src": "https://static.poly.pizza/4e8fbbf3-9992-4068-8918-2126a0304127.glb"
+  },
+  {
+    "name": "Curtains Double",
+    "file": "curtains_double.glb",
+    "bytes": 13312,
+    "src": "https://static.poly.pizza/cf707f1b-8d82-467d-b89e-e4c1322f4515.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door.glb",
+    "bytes": 43820,
+    "src": "https://static.poly.pizza/14d15379-86c3-47f6-ae6c-db360ec03b84.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door.glb",
+    "bytes": 11228,
+    "src": "https://static.poly.pizza/4b6e7e8c-d973-4a0c-b0ea-edc7ed04eca9.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door.glb",
+    "bytes": 24320,
+    "src": "https://static.poly.pizza/df219d1d-2583-4082-b150-f7529527a63a.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door.glb",
+    "bytes": 41636,
+    "src": "https://static.poly.pizza/def24b49-c8b5-4f2e-babc-e3dc4a1be389.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door.glb",
+    "bytes": 30724,
+    "src": "https://static.poly.pizza/fc598e10-e255-4dd7-9aaa-3052b3e2073e.glb"
+  },
+  {
+    "name": "Door",
+    "file": "door_xuFN.glb",
+    "bytes": 61568,
+    "src": "https://static.poly.pizza/d1d3f4a8-487b-4108-a708-2306af98ea61.glb"
+  },
+  {
+    "name": "Drawer",
+    "file": "drawer.glb",
+    "bytes": 17896,
+    "src": "https://static.poly.pizza/cdfd3731-8e0a-46d6-bb00-11f64a90e03f.glb"
+  },
+  {
+    "name": "Drawer",
+    "file": "drawer.glb",
+    "bytes": 14944,
+    "src": "https://static.poly.pizza/920572d8-56ba-4885-a36f-bd94d7c5e616.glb"
+  },
+  {
+    "name": "Drawer",
+    "file": "drawer.glb",
+    "bytes": 15996,
+    "src": "https://static.poly.pizza/81632e1d-e338-4bb1-90ed-626cb1b9cbab.glb"
+  },
+  {
+    "name": "Drawer",
+    "file": "drawer.glb",
+    "bytes": 20612,
+    "src": "https://static.poly.pizza/572c7b39-df5c-4b8e-b649-805a413aead3.glb"
+  },
+  {
+    "name": "Drawer",
+    "file": "drawer.glb",
+    "bytes": 33912,
+    "src": "https://static.poly.pizza/cbb56f0d-6215-4b63-973b-a4ac146a9a9d.glb"
+  },
+  {
+    "name": "Fireplace",
+    "file": "fireplace.glb",
+    "bytes": 17728,
+    "src": "https://static.poly.pizza/7841807d-cab9-46e2-95c2-1ca0bbee5736.glb"
+  },
+  {
+    "name": "Houseplant",
+    "file": "houseplant.glb",
+    "bytes": 20796,
+    "src": "https://static.poly.pizza/54f72b3a-0b21-4ab3-a6fd-5afef306c86a.glb"
+  },
+  {
+    "name": "Houseplant",
+    "file": "houseplant.glb",
+    "bytes": 17960,
+    "src": "https://static.poly.pizza/c087694b-eda0-426e-a5d6-a1f9b9d57a28.glb"
+  },
+  {
+    "name": "Houseplant",
+    "file": "houseplant.glb",
+    "bytes": 14412,
+    "src": "https://static.poly.pizza/6e6e6b19-011d-4b1d-9cc0-07269adec9fa.glb"
+  },
+  {
+    "name": "Kitchen Fridge",
+    "file": "kitchen_fridge.glb",
+    "bytes": 17360,
+    "src": "https://static.poly.pizza/f4b6db1d-0eed-48b1-9a59-df879aaee393.glb"
+  },
+  {
+    "name": "Kitchen Sink",
+    "file": "kitchen_sink.glb",
+    "bytes": 27220,
+    "src": "https://static.poly.pizza/df5d73a4-4062-465c-8006-d7b691de66cf.glb"
+  },
+  {
+    "name": "L Couch",
+    "file": "l_couch.glb",
+    "bytes": 30700,
+    "src": "https://static.poly.pizza/7cf27481-8505-42f8-9172-ce209242de09.glb"
+  },
+  {
+    "name": "Lamp",
+    "file": "lamp.glb",
+    "bytes": 10136,
+    "src": "https://static.poly.pizza/55e231cb-c629-4038-b454-5a8c81e0fa55.glb"
+  },
+  {
+    "name": "Light Ceiling",
+    "file": "light_ceiling.glb",
+    "bytes": 26540,
+    "src": "https://static.poly.pizza/95f8e0fa-f59e-4ade-b2eb-b629703c13e3.glb"
+  },
+  {
+    "name": "Light Ceiling",
+    "file": "light_ceiling.glb",
+    "bytes": 10312,
+    "src": "https://static.poly.pizza/9c07c95e-c245-4db4-80eb-702fef5045ae.glb"
+  },
+  {
+    "name": "Light Ceiling",
+    "file": "light_ceiling.glb",
+    "bytes": 26564,
+    "src": "https://static.poly.pizza/886c51eb-d8da-41c5-b81c-dffb75a80c36.glb"
+  },
+  {
+    "name": "Light Ceiling Single",
+    "file": "light_ceiling_single.glb",
+    "bytes": 10360,
+    "src": "https://static.poly.pizza/2cc064fb-2b1b-4269-9007-473dfe78bffc.glb"
+  },
+  {
+    "name": "Light Cube",
+    "file": "light_cube.glb",
+    "bytes": 24384,
+    "src": "https://static.poly.pizza/f3634059-bc10-4ae1-a1a9-34af56c12af3.glb"
+  },
+  {
+    "name": "Light Cube",
+    "file": "light_cube.glb",
+    "bytes": 23532,
+    "src": "https://static.poly.pizza/6243b886-9622-4f93-8fa8-c5a4b0c5a762.glb"
+  },
+  {
+    "name": "Light Desk",
+    "file": "light_desk.glb",
+    "bytes": 12832,
+    "src": "https://static.poly.pizza/2e1ab34a-eab6-4751-930f-6e3b4f5319a8.glb"
+  },
+  {
+    "name": "Light Icosahedron",
+    "file": "light_icosahedron.glb",
+    "bytes": 61884,
+    "src": "https://static.poly.pizza/892a636e-d8fe-4a49-a3bf-27c85575bce9.glb"
+  },
+  {
+    "name": "Light Stand",
+    "file": "light_stand.glb",
+    "bytes": 10920,
+    "src": "https://static.poly.pizza/88fb336e-a7b0-4c76-8ca8-34c4655d7a87.glb"
+  },
+  {
+    "name": "Night Stand",
+    "file": "night_stand.glb",
+    "bytes": 10500,
+    "src": "https://static.poly.pizza/a42fdda9-d296-4f42-994b-a3349c86cc8a.glb"
+  },
+  {
+    "name": "Night Stand",
+    "file": "night_stand.glb",
+    "bytes": 14364,
+    "src": "https://static.poly.pizza/8d7ae21e-987a-4b13-af33-d46d0b3c404a.glb"
+  },
+  {
+    "name": "Night Stand",
+    "file": "night_stand.glb",
+    "bytes": 11148,
+    "src": "https://static.poly.pizza/deb08e3b-cd54-4252-b5b2-53f86f1c1d04.glb"
+  },
+  {
+    "name": "Oven",
+    "file": "oven.glb",
+    "bytes": 22896,
+    "src": "https://static.poly.pizza/9da28115-a156-414e-ab66-159052279eaf.glb"
+  },
+  {
+    "name": "Rug",
+    "file": "rug.glb",
+    "bytes": 6020,
+    "src": "https://static.poly.pizza/93588780-3405-40b7-acb4-9a87c88569f6.glb"
+  },
+  {
+    "name": "Shelf Large",
+    "file": "shelf_large.glb",
+    "bytes": 13436,
+    "src": "https://static.poly.pizza/c0c34f64-3591-4f93-8665-dc9c3de5c73b.glb"
+  },
+  {
+    "name": "Shelf Small",
+    "file": "shelf_small.glb",
+    "bytes": 8828,
+    "src": "https://static.poly.pizza/18320cc3-d62c-402a-a56a-b8bec13f69f4.glb"
+  },
+  {
+    "name": "Shelf Small",
+    "file": "shelf_small.glb",
+    "bytes": 6668,
+    "src": "https://static.poly.pizza/78fd31ee-3daf-44e0-89fb-590fe4a3b717.glb"
+  },
+  {
+    "name": "Square Plate",
+    "file": "square_plate.glb",
+    "bytes": 6376,
+    "src": "https://static.poly.pizza/f3eaaea1-ba96-43cc-ab57-8efb0b1bb5ed.glb"
+  },
+  {
+    "name": "Table Lamp",
+    "file": "table_lamp.glb",
+    "bytes": 10152,
+    "src": "https://static.poly.pizza/dabc8a0b-f94e-4d9b-8e55-10d0d6327c44.glb"
+  },
+  {
+    "name": "Table Round Small",
+    "file": "table_round_small.glb",
+    "bytes": 18704,
+    "src": "https://static.poly.pizza/ac80f0dc-0763-4c8b-976a-5e26e9d6805e.glb"
+  },
+  {
+    "name": "Table Round Small",
+    "file": "table_round_small.glb",
+    "bytes": 25236,
+    "src": "https://static.poly.pizza/c8fa18f9-e1e9-4aed-905d-cbc945cb44d9.glb"
+  },
+  {
+    "name": "Toilet",
+    "file": "toilet.glb",
+    "bytes": 14344,
+    "src": "https://static.poly.pizza/e3c404e8-3149-49ca-92dc-a81d972b71b8.glb"
+  },
+  {
+    "name": "Toilet Paper stack",
+    "file": "toilet_paper_stack.glb",
+    "bytes": 14292,
+    "src": "https://static.poly.pizza/ab0adad3-db75-4398-895c-968485b1031b.glb"
+  },
+  {
+    "name": "Towel Rack",
+    "file": "towel_rack.glb",
+    "bytes": 11568,
+    "src": "https://static.poly.pizza/1748df2d-c41a-4815-81ef-a25a3ee29cbe.glb"
+  },
+  {
+    "name": "Trashcan",
+    "file": "trashcan.glb",
+    "bytes": 12636,
+    "src": "https://static.poly.pizza/9586bdcb-a768-4915-a8c6-8de8e4b0a4c6.glb"
+  },
+  {
+    "name": "Trashcan Small",
+    "file": "trashcan_small.glb",
+    "bytes": 13856,
+    "src": "https://static.poly.pizza/ee8e1e80-d1ac-4700-add3-e0d7f1e3d5ed.glb"
+  },
+  {
+    "name": "Trashcan Small",
+    "file": "trashcan_small.glb",
+    "bytes": 11796,
+    "src": "https://static.poly.pizza/2e578103-ce2b-4b31-af0b-af507a52ebc2.glb"
+  },
+  {
+    "name": "Washing Machine",
+    "file": "washing_machine.glb",
+    "bytes": 16584,
+    "src": "https://static.poly.pizza/e6b5e36e-6541-47be-992e-9b3bf0196321.glb"
+  },
+  {
+    "name": "Window Large",
+    "file": "window_large.glb",
+    "bytes": 20180,
+    "src": "https://static.poly.pizza/23e1676f-9152-4fe9-917c-6b98aa66cbe0.glb"
+  },
+  {
+    "name": "Window Round",
+    "file": "window_round.glb",
+    "bytes": 8528,
+    "src": "https://static.poly.pizza/28f84de7-5a9f-4982-a79c-8196230a6109.glb"
+  },
+  {
+    "name": "Window Small",
+    "file": "window_small.glb",
+    "bytes": 8992,
+    "src": "https://static.poly.pizza/0ab1cc08-63fe-4b22-a166-ea8ac20ae307.glb"
+  }
+]
